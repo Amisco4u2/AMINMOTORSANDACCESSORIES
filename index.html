@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pragya Business Inventory System - Enhanced</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9fafb;
+}
+.header {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    color: white;
+    padding: 24px 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.header h1 {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+.header p {
+    color: #bfdbfe;
+    font-size: 14px;
+}
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+.tabs {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+}
+.tab {
+    padding: 16px 24px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #6b7280;
+    background: none;
+    border: none;
+}
+.tab:hover {
+    color: #111827;
+    background: #f9fafb;
+}
+.tab.active {
+    color: #2563eb;
+    border-bottom: 3px solid #2563eb;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.stat-card {
+    padding: 24px;
+    border-radius: 8px;
+    border: 2px solid;
+}
+.stat-card.blue {
+    background-color: #eff6ff;
+    border-color: #bfdbfe;
+}
+.stat-card.green {
+    background-color: #f0fdf4;
+    border-color: #bbf7d0;
+}
+.stat-card.purple {
+    background-color: #faf5ff;
+    border-color: #e9d5ff;
+}
+.stat-card.orange {
+    background-color: #fff7ed;
+    border-color: #fed7aa;
+}
+.stat-label {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+.stat-value {
+    font-size: 30px;
+    font-weight: bold;
+}
+.blue .stat-label { color: #2563eb; }
+.blue .stat-value { color: #1e3a8a; }
+.green .stat-label { color: #16a34a; }
+.green .stat-value { color: #14532d; }
+.purple .stat-label { color: #9333ea; }
+.purple .stat-value { color: #581c87; }
+.orange .stat-label { color: #ea580c; }
+.orange .stat-value { color: #7c2d12; }
+.btn {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+    margin: 5px;
+}
+.btn-primary {
+    background-color: #2563eb;
+    color: white;
+}
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+.btn-success {
+    background-color: #16a34a;
+    color: white;
+}
+.btn-success:hover {
+    background-color: #15803d;
+}
+.btn-secondary {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+.btn-secondary:hover {
+    background-color: #d1d5db;
+}
+.btn-danger {
+    background-color: #dc2626;
+    color: white;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+.btn-info {
+    background-color: #0891b2;
+    color: white;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+.btn-warning {
+    background-color: #f59e0b;
+    color: white;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+.card {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    padding: 24px;
+    margin-bottom: 16px;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+input.error {
+    border-color: #dc2626;
+}
+.error-msg {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 4px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+thead {
+    background-color: #f9fafb;
+}
+th, td {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 14px;
+}
+td {
+    border-top: 1px solid #e5e7eb;
+}
+.text-right {
+    text-align: right;
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.section-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+.empty-state {
+    text-align: center;
+    padding: 48px;
+    color: #6b7280;
+}
+.hidden {
+    display: none;
+}
+.text-green {
+    color: #16a34a;
+    font-weight: 600;
+}
+.text-orange {
+    color: #ea580c;
+    font-weight: bold;
+}
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.info-card {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    padding: 24px;
+}
+.info-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+.cart-item {
+    background: #f9fafb;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.cart-total {
+    background: #eff6ff;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+}
+.profit-box {
+    background: #f0fdf4;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+    border: 1px solid #bbf7d0;
+}
+.daily-report {
+    background: #fef9c3;
+    padding: 16px;
+    border-radius: 8px;
+    margin: 10px 0;
+    border: 2px solid #fde047;
+}
+.filter-bar {
+    background: #f9fafb;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.search-box {
+    flex: 1;
+    min-width: 200px;
+}
+.low-stock {
+    background-color: #fff7ed;
+}
+.voided {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-content {
+    background: white;
+    padding: 24px;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.close-modal {
+    font-size: 24px;
+    cursor: pointer;
+    color: #6b7280;
+}
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .print-area, .print-area * {
+        visibility: visible;
+    }
+    .print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+}
+.receipt {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    border: 2px solid #000;
+}
+.receipt-header {
+    text-align: center;
+    border-bottom: 2px solid #000;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+}
+.receipt-total {
+    border-top: 2px solid #000;
+    margin-top: 10px;
+    padding-top: 10px;
+    font-weight: bold;
+}
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 22px;
+    }
+    .stats-grid, .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .tab {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="header">
+    <div class="header-content" style="display: flex; align-items: center; gap: 20px;">
+        <img src="https://i.imgur.com/placeholder-logo.png" alt="Amin Motors Logo" style="height: 60px; display: none;" id="header-logo" onerror="this.style.display='none'">
+        <div>
+            <h1>Amin Motors & Accessories</h1>
+            <p>Complete Inventory Management System - Your One-Stop Shop for Genuine TVS Pragya</p>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab active" onclick="app.switchTab('dashboard', event)">📊 Dashboard</button>
+        <button class="tab" onclick="app.switchTab('daily-sales', event)">🛒 Daily Sales</button>
+        <button class="tab" onclick="app.switchTab('daily-report', event)">📈 Daily Report</button>
+        <button class="tab" onclick="app.switchTab('products', event)">📦 Products</button>
+        <button class="tab" onclick="app.switchTab('sales', event)">💰 Sales History</button>
+    </div>
+
+    <div id="dashboard-view"></div>
+
+    <div id="daily-sales-view" class="hidden">
+        <div class="section-header">
+            <h2 class="section-title">Daily Sales Point</h2>
+            <button class="btn btn-secondary" onclick="app.clearCart()">Clear Cart</button>
+        </div>
+        <div class="card">
+            <h3>Add Items to Cart</h3>
+            <div class="form-grid">
+                <input type="text" id="product-search" placeholder="🔍 Search products..." onkeyup="app.filterProducts()">
+                <select id="cart-product" onchange="app.updateCartPrice()">
+                    <option value="">Select Product</option>
+                </select>
+                <input type="number" id="cart-qty" placeholder="Quantity" min="1" value="1" onkeypress="if(event.key==='Enter') app.addToCart()">
+                <input type="number" id="cart-price" placeholder="Unit Price" step="0.01" readonly style="background:#f5f5f5">
+            </div>
+            <button class="btn btn-primary" onclick="app.addToCart()">➕ Add to Cart</button>
+        </div>
+        <div class="card">
+            <h3>Shopping Cart</h3>
+            <div id="cart-items">
+                <p class="empty-state" style="padding:20px">🛒 Cart is empty</p>
+            </div>
+            <div class="cart-total">
+                <div class="info-row">
+                    <span>Total Cost:</span>
+                    <span id="cart-cost">GHS 0.00</span>
+                </div>
+                <div class="info-row">
+                    <span>Total Revenue:</span>
+                    <span id="cart-revenue" style="font-weight:bold;font-size:18px">GHS 0.00</span>
+                </div>
+                <div class="profit-box">
+                    <div class="info-row">
+                        <span style="font-weight:bold">Expected Profit:</span>
+                        <span id="cart-profit" style="font-weight:bold;color:#16a34a;font-size:18px">GHS 0.00</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Profit Margin:</span>
+                        <span id="cart-margin">0%</span>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top:16px">
+                <input type="text" id="customer-name" placeholder="Customer Name (Optional)" style="margin-bottom:8px">
+                <button class="btn btn-success" onclick="app.completeSale()">✅ Complete Sale & Print Receipt</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="daily-report-view" class="hidden">
+        <div class="section-header">
+            <h2 class="section-title">Daily Sales Report</h2>
+            <button class="btn btn-info" onclick="app.printDailyReport()">🖨️ Print Report</button>
+        </div>
+        <div class="filter-bar">
+            <label><strong>Select Date:</strong></label>
+            <input type="date" id="report-date" onchange="app.filterDailyReport()">
+            <button class="btn btn-secondary" onclick="app.showTodayReport()">Today</button>
+            <button class="btn btn-secondary" onclick="app.showYesterdayReport()">Yesterday</button>
+        </div>
+        <div id="daily-report-content"></div>
+    </div>
+
+    <div id="products-view" class="hidden">
+        <div class="section-header">
+            <h2 class="section-title">Products & Inventory</h2>
+            <div>
+                <button class="btn btn-success" onclick="app.exportData()">📥 Export Data</button>
+                <button class="btn btn-info" onclick="document.getElementById('import-file').click()">📤 Import Data</button>
+                <input type="file" id="import-file" accept=".json" style="display:none" onchange="app.importData(event)">
+                <button class="btn btn-primary" onclick="app.toggleAddProduct()">➕ Add Product</button>
+            </div>
+        </div>
+        
+        <div class="filter-bar">
+            <input type="text" id="product-filter" placeholder="🔍 Search products..." class="search-box" onkeyup="app.filterProductTable()">
+            <select id="category-filter" onchange="app.filterProductTable()">
+                <option value="">All Categories</option>
+            </select>
+            <select id="stock-filter" onchange="app.filterProductTable()">
+                <option value="">All Stock Levels</option>
+                <option value="low">⚠️ Low Stock</option>
+                <option value="out">❌ Out of Stock</option>
+                <option value="in">✅ In Stock</option>
+            </select>
+        </div>
+
+        <div id="add-product-form" class="card hidden">
+            <h3>Add New Product</h3>
+            <div class="form-grid">
+                <div>
+                    <input type="text" id="p-name" placeholder="Product Name *">
+                    <div class="error-msg" id="p-name-error"></div>
+                </div>
+                <div>
+                    <input type="text" id="p-cat" placeholder="Category" list="categories-list">
+                    <datalist id="categories-list"></datalist>
+                </div>
+                <div>
+                    <input type="number" id="p-cost" placeholder="Cost Price (GHS) *" step="0.01" min="0">
+                    <div class="error-msg" id="p-cost-error"></div>
+                </div>
+                <div>
+                    <input type="number" id="p-sell" placeholder="Selling Price (GHS) *" step="0.01" min="0">
+                    <div class="error-msg" id="p-sell-error"></div>
+                </div>
+                <div>
+                    <input type="number" id="p-qty" placeholder="Quantity *" min="0">
+                    <div class="error-msg" id="p-qty-error"></div>
+                </div>
+                <input type="number" id="p-min" placeholder="Min Stock Level" value="5" min="0">
+            </div>
+            <button class="btn btn-primary" onclick="app.addProduct()">Add Product</button>
+            <button class="btn btn-secondary" onclick="app.toggleAddProduct()">Cancel</button>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th class="text-right">Cost Price</th>
+                        <th class="text-right">Selling Price</th>
+                        <th class="text-right">Profit/Unit</th>
+                        <th class="text-right">Stock</th>
+                        <th class="text-right">Margin %</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="products-tbody">
+                    <tr>
+                        <td colspan="8" class="empty-state">No products yet. Click "+ Add Product" to get started.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="sales-view" class="hidden">
+        <div class="section-header">
+            <h2 class="section-title">Sales History</h2>
+            <button class="btn btn-success" onclick="app.exportSales()">📊 Export Sales (CSV)</button>
+        </div>
+        <div class="filter-bar">
+            <input type="text" id="sales-search" placeholder="🔍 Search customer or receipt..." class="search-box" onkeyup="app.filterSalesTable()">
+        </div>
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Receipt No.</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th class="text-right">Cost</th>
+                        <th class="text-right">Revenue</th>
+                        <th class="text-right">Profit</th>
+                        <th class="text-right">Margin %</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="sales-tbody">
+                    <tr>
+                        <td colspan="9" class="empty-state">No sales recorded yet. Start selling from Daily Sales tab.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="edit-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>✏️ Edit Product</h3>
+            <span class="close-modal" onclick="app.closeEditModal()">&times;</span>
+        </div>
+        <div class="form-grid">
+            <div>
+                <input type="text" id="e-name" placeholder="Product Name *">
+                <div class="error-msg" id="e-name-error"></div>
+            </div>
+            <input type="text" id="e-cat" placeholder="Category" list="categories-list">
+            <div>
+                <input type="number" id="e-cost" placeholder="Cost Price (GHS) *" step="0.01" min="0">
+                <div class="error-msg" id="e-cost-error"></div>
+            </div>
+            <div>
+                <input type="number" id="e-sell" placeholder="Selling Price (GHS) *" step="0.01" min="0">
+                <div class="error-msg" id="e-sell-error"></div>
+            </div>
+            <div>
+                <input type="number" id="e-qty" placeholder="Quantity *" min="0">
+                <div class="error-msg" id="e-qty-error"></div>
+            </div>
+            <input type="number" id="e-min" placeholder="Min Stock Level" min="0">
+        </div>
+        <button class="btn btn-primary" onclick="app.saveEditProduct()">💾 Save Changes</button>
+        <button class="btn btn-secondary" onclick="app.closeEditModal()">Cancel</button>
+    </div>
+</div>
+
+<div id="restock-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>📦 Restock Product</h3>
+            <span class="close-modal" onclick="app.closeRestockModal()">&times;</span>
+        </div>
+        <p id="restock-product-name" style="font-weight:bold;margin-bottom:16px"></p>
+        <p style="margin-bottom:16px">Current Stock: <span id="restock-current-qty" style="font-weight:bold"></span></p>
+        <div>
+            <label>Add Quantity:</label>
+            <input type="number" id="restock-qty" placeholder="Enter quantity to add" min="1" value="1">
+            <div class="error-msg" id="restock-qty-error"></div>
+        </div>
+        <div style="margin-top:16px">
+            <button class="btn btn-success" onclick="app.saveRestock()">✅ Add Stock</button>
+            <button class="btn btn-secondary" onclick="app.closeRestockModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div id="print-area" class="print-area hidden"></div>
+
+<script>
+const app = {
+    products: [],
+    sales: [],
+    cart: [],
+    currentTab: 'dashboard',
+    receiptNumber: 1,
+    editingProductId: null,
+    restockingProductId: null,
+
+    init() {
+        this.load();
+        this.render();
+        this.loadCartFromStorage();
+    },
+
+    escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    },
+
+    validateProduct(name, costPrice, sellingPrice, quantity) {
+        let isValid = true;
+        const errors = {};
+
+        if (!name || name.trim() === '') {
+            errors.name = 'Product name is required';
+            isValid = false;
+        }
+
+        if (isNaN(costPrice) || costPrice <= 0) {
+            errors.cost = 'Cost price must be greater than 0';
+            isValid = false;
+        }
+
+        if (isNaN(sellingPrice) || sellingPrice <= 0) {
+            errors.sell = 'Selling price must be greater than 0';
+            isValid = false;
+        }
+
+        if (costPrice >= sellingPrice) {
+            errors.sell = 'Selling price must be higher than cost price';
+            isValid = false;
+        }
+
+        if (isNaN(quantity) || quantity < 0) {
+            errors.qty = 'Quantity must be 0 or greater';
+            isValid = false;
+        }
+
+        return { isValid, errors };
+    },
+
+    showErrors(prefix, errors) {
+        ['name', 'cost', 'sell', 'qty'].forEach(field => {
+            const errorEl = document.getElementById(prefix + '-' + field + '-error');
+            const inputEl = document.getElementById(prefix + '-' + field);
+            if (errorEl) errorEl.textContent = '';
+            if (inputEl) inputEl.classList.remove('error');
+        });
+
+        Object.keys(errors).forEach(field => {
+            const errorEl = document.getElementById(prefix + '-' + field + '-error');
+            const inputEl = document.getElementById(prefix + '-' + field);
+            if (errorEl) errorEl.textContent = errors[field];
+            if (inputEl) inputEl.classList.add('error');
+        });
+    },
+
+    load() {
+        try {
+            const savedProducts = localStorage.getItem('pragya-products-v2');
+            const savedSales = localStorage.getItem('pragya-sales-v2');
+            const savedReceipt = localStorage.getItem('pragya-receipt-number-v2');
+            
+            if (savedProducts) this.products = JSON.parse(savedProducts);
+            if (savedSales) this.sales = JSON.parse(savedSales);
+            if (savedReceipt) this.receiptNumber = parseInt(savedReceipt);
+        } catch (e) {
+            console.error('Error loading data:', e);
+        }
+    },
+
+    save() {
+        try {
+            localStorage.setItem('pragya-products-v2', JSON.stringify(this.products));
+            localStorage.setItem('pragya-sales-v2', JSON.stringify(this.sales));
+            localStorage.setItem('pragya-receipt-number-v2', this.receiptNumber.toString());
+        } catch (e) {
+            console.error('Storage error:', e);
+            if (e.name === 'QuotaExceededError') {
+                alert('Storage quota exceeded! Please export your data.');
+            }
+        }
+    },
+
+    saveCartToStorage() {
+        try {
+            localStorage.setItem('pragya-cart', JSON.stringify(this.cart));
+        } catch (e) {
+            console.error('Error saving cart:', e);
+        }
+    },
+
+    loadCartFromStorage() {
+        try {
+            const savedCart = localStorage.getItem('pragya-cart');
+            if (savedCart) {
+                this.cart = JSON.parse(savedCart);
+                if (this.currentTab === 'daily-sales') {
+                    this.renderCart();
+                }
+            }
+        } catch (e) {
+            console.error('Error loading cart:', e);
+        }
+    },
+
+    switchTab(tab, event) {
+        this.currentTab = tab;
+        
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        if (event && event.target) event.target.classList.add('active');
+        
+        ['dashboard', 'daily-sales', 'daily-report', 'products', 'sales'].forEach(t => {
+            const el = document.getElementById(t + '-view');
+            if (el) el.classList.add('hidden');
+        });
+        
+        const activeView = document.getElementById(tab + '-view');
+        if (activeView) activeView.classList.remove('hidden');
+        
+        this.render();
+    },
+
+    toggleAddProduct() {
+        const form = document.getElementById('add-product-form');
+        form.classList.toggle('hidden');
+        if (!form.classList.contains('hidden')) {
+            document.getElementById('p-name').focus();
+        }
+    },
+
+    getCategories() {
+        const categories = [...new Set(this.products.map(p => p.category))];
+        return categories.filter(c => c && c !== 'General').sort();
+    },
+
+    updateCategoryLists() {
+        const categories = this.getCategories();
+        const datalist = document.getElementById('categories-list');
+        if (datalist) {
+            datalist.innerHTML = '';
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                datalist.appendChild(option);
+            });
+        }
+
+        const filterSelect = document.getElementById('category-filter');
+        if (filterSelect) {
+            filterSelect.innerHTML = '<option value="">All Categories</option>';
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                option.textContent = cat;
+                filterSelect.appendChild(option);
+            });
+        }
+    },
+
+    addProduct() {
+        const name = document.getElementById('p-name').value.trim();
+        const category = document.getElementById('p-cat').value.trim() || 'General';
+        const costPrice = parseFloat(document.getElementById('p-cost').value);
+        const sellingPrice = parseFloat(document.getElementById('p-sell').value);
+        const quantity = parseInt(document.getElementById('p-qty').value);
+        const minStock = parseInt(document.getElementById('p-min').value) || 5;
+        
+        const validation = this.validateProduct(name, costPrice, sellingPrice, quantity);
+        
+        if (!validation.isValid) {
+            this.showErrors('p', validation.errors);
+            return;
+        }
+        
+        this.products.push({
+            id: Date.now().toString(),
+            name: name,
+            category: category,
+            costPrice: costPrice,
+            sellingPrice: sellingPrice,
+            quantity: quantity,
+            minStockLevel: minStock
+        });
+        
+        this.save();
+        this.clearProductForm();
+        this.toggleAddProduct();
+        this.updateCategoryLists();
+        this.render();
+    },
+
+    clearProductForm() {
+        ['p-name', 'p-cat', 'p-cost', 'p-sell', 'p-qty'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+        document.getElementById('p-min').value = '5';
+        this.showErrors('p', {});
+    },
+
+    editProduct(id) {
+        const product = this.products.find(p => p.id === id);
+        if (!product) return;
+
+        this.editingProductId = id;
+        document.getElementById('e-name').value = product.name;
+        document.getElementById('e-cat').value = product.category;
+        document.getElementById('e-cost').value = product.costPrice;
+        document.getElementById('e-sell').value = product.sellingPrice;
+        document.getElementById('e-qty').value = product.quantity;
+        document.getElementById('e-min').value = product.minStockLevel;
+        
+        document.getElementById('edit-modal').classList.add('active');
+    },
+
+    closeEditModal() {
+        document.getElementById('edit-modal').classList.remove('active');
+        this.editingProductId = null;
+        this.showErrors('e', {});
+    },
+
+    saveEditProduct() {
+        if (!this.editingProductId) return;
+
+        const name = document.getElementById('e-name').value.trim();
+        const category = document.getElementById('e-cat').value.trim() || 'General';
+        const costPrice = parseFloat(document.getElementById('e-cost').value);
+        const sellingPrice = parseFloat(document.getElementById('e-sell').value);
+        const quantity = parseInt(document.getElementById('e-qty').value);
+        const minStock = parseInt(document.getElementById('e-min').value) || 5;
+
+        const validation = this.validateProduct(name, costPrice, sellingPrice, quantity);
+        
+        if (!validation.isValid) {
+            this.showErrors('e', validation.errors);
+            return;
+        }
+
+        const product = this.products.find(p => p.id === this.editingProductId);
+        if (product) {
+            product.name = name;
+            product.category = category;
+            product.costPrice = costPrice;
+            product.sellingPrice = sellingPrice;
+            product.quantity = quantity;
+            product.minStockLevel = minStock;
+            
+            this.save();
+            this.closeEditModal();
+            this.updateCategoryLists();
+            this.render();
+        }
+    },
+
+    restockProduct(id) {
+        const product = this.products.find(p => p.id === id);
+        if (!product) return;
+
+        this.restockingProductId = id;
+        document.getElementById('restock-product-name').textContent = product.name;
+        document.getElementById('restock-current-qty').textContent = product.quantity;
+        document.getElementById('restock-qty').value = '1';
+        document.getElementById('restock-qty-error').textContent = '';
+        
+        document.getElementById('restock-modal').classList.add('active');
+    },
+
+    closeRestockModal() {
+        document.getElementById('restock-modal').classList.remove('active');
+        this.restockingProductId = null;
+    },
+
+    saveRestock() {
+        if (!this.restockingProductId) return;
+
+        const addQty = parseInt(document.getElementById('restock-qty').value);
+        
+        if (isNaN(addQty) || addQty <= 0) {
+            document.getElementById('restock-qty-error').textContent = 'Please enter a valid quantity';
+            return;
+        }
+
+        const product = this.products.find(p => p.id === this.restockingProductId);
+        if (product) {
+            product.quantity += addQty;
+            this.save();
+            this.closeRestockModal();
+            this.render();
+        }
+    },
+
+    deleteProduct(id) {
+        if (confirm('Are you sure you want to delete this product?')) {
+            this.products = this.products.filter(p => p.id !== id);
+            this.save();
+            this.updateCategoryLists();
+            this.render();
+        }
+    },
+
+    filterProductTable() {
+        const searchTerm = document.getElementById('product-filter').value.toLowerCase();
+        const categoryFilter = document.getElementById('category-filter').value;
+        const stockFilter = document.getElementById('stock-filter').value;
+        const tbody = document.getElementById('products-tbody');
+        const rows = tbody.getElementsByTagName('tr');
+
+        for (let row of rows) {
+            if (row.cells.length < 2) continue;
+            const name = row.cells[0].textContent.toLowerCase();
+            const category = row.cells[1].textContent;
+            const stockText = row.cells[5].textContent;
+            const stock = parseInt(stockText);
+            let showRow = true;
+
+            if (searchTerm && !name.includes(searchTerm)) showRow = false;
+            if (categoryFilter && category !== categoryFilter) showRow = false;
+            if (stockFilter) {
+                const product = this.products.find(p => row.cells[0].textContent.includes(p.name));
+                if (product) {
+                    if (stockFilter === 'low' && stock > product.minStockLevel) showRow = false;
+                    if (stockFilter === 'out' && stock > 0) showRow = false;
+                    if (stockFilter === 'in' && stock === 0) showRow = false;
+                }
+            }
+            row.style.display = showRow ? '' : 'none';
+        }
+    },
+
+    filterProducts() {
+        const searchTerm = document.getElementById('product-search').value.toLowerCase();
+        const select = document.getElementById('cart-product');
+        const options = select.getElementsByTagName('option');
+
+        for (let i = 1; i < options.length; i++) {
+            const text = options[i].textContent.toLowerCase();
+            options[i].style.display = text.includes(searchTerm) ? '' : 'none';
+        }
+    },
+
+    updateCartPrice() {
+        const select = document.getElementById('cart-product');
+        const priceInput = document.getElementById('cart-price');
+        
+        if (select.value) {
+            const product = this.products.find(p => p.id === select.value);
+            if (product) {
+                priceInput.value = product.sellingPrice.toFixed(2);
+            }
+        } else {
+            priceInput.value = '';
+        }
+    },
+
+    addToCart() {
+        const productId = document.getElementById('cart-product').value;
+        const quantity = parseInt(document.getElementById('cart-qty').value);
+        
+        if (!productId) {
+            alert('Please select a product');
+            return;
+        }
+        if (isNaN(quantity) || quantity < 1) {
+            alert('Please enter a valid quantity');
+            return;
+        }
+        
+        const product = this.products.find(p => p.id === productId);
+        if (quantity > product.quantity) {
+            alert('Insufficient stock! Available: ' + product.quantity);
+            return;
+        }
+        
+        const existing = this.cart.find(c => c.productId === productId);
+        if (existing) {
+            if (existing.quantity + quantity > product.quantity) {
+                alert('Total quantity exceeds available stock!');
+                return;
+            }
+            existing.quantity += quantity;
+            existing.total = existing.quantity * existing.price;
+            existing.totalCost = existing.quantity * existing.cost;
+            existing.profit = existing.total - existing.totalCost;
+        } else {
+            this.cart.push({
+                productId: productId,
+                name: product.name,
+                price: product.sellingPrice,
+                cost: product.costPrice,
+                quantity: quantity,
+                total: product.sellingPrice * quantity,
+                totalCost: product.costPrice * quantity,
+                profit: (product.sellingPrice - product.costPrice) * quantity
+            });
+        }
+        
+        document.getElementById('cart-qty').value = '1';
+        this.saveCartToStorage();
+        this.renderCart();
+    },
+
+    removeFromCart(index) {
+        this.cart.splice(index, 1);
+        this.saveCartToStorage();
+        this.renderCart();
+    },
+
+    clearCart() {
+        if (this.cart.length > 0 && confirm('Clear all items from cart?')) {
+            this.cart = [];
+            this.saveCartToStorage();
+            this.renderCart();
+        }
+    },
+
+    renderCart() {
+        const container = document.getElementById('cart-items');
+        if (!container) return;
+        
+        if (this.cart.length === 0) {
+            container.innerHTML = '<p class="empty-state" style="padding:20px">🛒 Cart is empty</p>';
+            document.getElementById('cart-cost').textContent = 'GHS 0.00';
+            document.getElementById('cart-revenue').textContent = 'GHS 0.00';
+            document.getElementById('cart-profit').textContent = 'GHS 0.00';
+            document.getElementById('cart-margin').textContent = '0%';
+            return;
+        }
+        
+        let html = '';
+        let totalRevenue = 0;
+        let totalCost = 0;
+        
+        this.cart.forEach((item, index) => {
+            totalRevenue += item.total;
+            totalCost += item.totalCost;
+            
+            html += '<div class="cart-item">';
+            html += '<div>';
+            html += '<strong>' + this.escapeHtml(item.name) + '</strong><br>';
+            html += item.quantity + ' x GHS ' + item.price.toFixed(2) + ' = GHS ' + item.total.toFixed(2) + '<br>';
+            html += '<small>Cost: GHS ' + item.totalCost.toFixed(2) + ' | Profit: <span style="color:#16a34a">GHS ' + item.profit.toFixed(2) + '</span></small>';
+            html += '</div>';
+            html += '<button class="btn btn-danger" onclick="app.removeFromCart(' + index + ')">Remove</button>';
+            html += '</div>';
+        });
+        
+        container.innerHTML = html;
+        
+        const totalProfit = totalRevenue - totalCost;
+        const margin = totalRevenue > 0 ? (totalProfit / totalRevenue * 100) : 0;
+        
+        document.getElementById('cart-cost').textContent = 'GHS ' + totalCost.toFixed(2);
+        document.getElementById('cart-revenue').textContent = 'GHS ' + totalRevenue.toFixed(2);
+        document.getElementById('cart-profit').textContent = 'GHS ' + totalProfit.toFixed(2);
+        document.getElementById('cart-margin').textContent = margin.toFixed(1) + '%';
+    },
+
+    completeSale() {
+        if (this.cart.length === 0) {
+            alert('Cart is empty!');
+            return;
+        }
+        
+        const customerName = document.getElementById('customer-name').value.trim() || 'Walk-in Customer';
+        let totalRevenue = 0;
+        let totalCost = 0;
+        const items = [];
+        
+        this.cart.forEach(item => {
+            totalRevenue += item.total;
+            totalCost += item.totalCost;
+            items.push({
+                name: item.name,
+                quantity: item.quantity,
+                price: item.price,
+                cost: item.cost,
+                total: item.total,
+                totalCost: item.totalCost,
+                profit: item.profit
+            });
+            
+            const product = this.products.find(p => p.id === item.productId);
+            if (product) product.quantity -= item.quantity;
+        });
+        
+        const totalProfit = totalRevenue - totalCost;
+        const margin = (totalProfit / totalRevenue) * 100;
+        const now = new Date();
+        
+        const sale = {
+            id: Date.now().toString(),
+            receiptNo: 'RCP-' + this.receiptNumber.toString().padStart(5, '0'),
+            customer: customerName,
+            items: items,
+            totalRevenue: totalRevenue,
+            totalCost: totalCost,
+            profit: totalProfit,
+            margin: margin,
+            date: now.toISOString(),
+            displayDate: now.toLocaleDateString(),
+            dateOnly: now.toISOString().split('T')[0],
+            time: now.toLocaleTimeString(),
+            voided: false
+        };
+        
+        this.sales.push(sale);
+        this.receiptNumber++;
+        this.save();
+        this.printReceipt(sale);
+        
+        this.cart = [];
+        document.getElementById('customer-name').value = '';
+        this.saveCartToStorage();
+        this.renderCart();
+        this.render();
+    },
+
+    voidSale(saleId) {
+        const reason = prompt('Enter reason for voiding this sale:');
+        if (!reason) return;
+
+        const sale = this.sales.find(s => s.id === saleId);
+        if (!sale || sale.voided) return;
+
+        if (confirm('Void sale ' + sale.receiptNo + '? This will restore stock.')) {
+            sale.voided = true;
+            sale.voidReason = reason;
+            sale.voidDate = new Date().toISOString();
+            sale.items.forEach(item => {
+                const product = this.products.find(p => p.name === item.name);
+                if (product) product.quantity += item.quantity;
+            });
+            this.save();
+            this.render();
+        }
+    },
+
+    printReceipt(sale) {
+        let html = '<div class="receipt">';
+        html += '<div class="receipt-header">';
+        html += '<h2>Amin Motors & Accessories</h2>';
+        html += '<p style="font-size: 12px; margin: 5px 0;">Your One-Stop Shop for Genuine TVS Pragya</p>';
+        html += '<p style="font-size: 11px; margin-bottom: 10px;">and Its Original Accessories</p>';
+        html += '<p style="font-weight: bold; margin-top: 10px;">RECEIPT</p>';
+        html += '<p>Receipt No: ' + this.escapeHtml(sale.receiptNo) + '</p>';
+        html += '<p>Date: ' + sale.displayDate + '</p>';
+        html += '<p>Time: ' + sale.time + '</p>';
+        html += '<p>Customer: ' + this.escapeHtml(sale.customer) + '</p>';
+        html += '</div><div>';
+        
+        sale.items.forEach(item => {
+            html += '<div class="receipt-row">';
+            html += '<div>' + this.escapeHtml(item.name) + '<br><small>' + item.quantity + ' x GHS ' + item.price.toFixed(2) + '</small></div>';
+            html += '<div>GHS ' + item.total.toFixed(2) + '</div></div>';
+        });
+        
+        html += '</div><div class="receipt-total">';
+        html += '<div class="receipt-row"><span>TOTAL:</span><span>GHS ' + sale.totalRevenue.toFixed(2) + '</span></div>';
+        html += '</div><div style="text-align:center;margin-top:20px">';
+        html += '<p>Thank you for your business!</p><p>Please come again</p>';
+        html += '<p style="font-size: 10px; margin-top: 10px;">Contact us for genuine TVS Pragya parts</p>';
+        html += '</div></div>';
+        
+        document.getElementById('print-area').innerHTML = html;
+        document.getElementById('print-area').classList.remove('hidden');
+        window.print();
+        document.getElementById('print-area').classList.add('hidden');
+    },
+
+    reprintReceipt(saleId) {
+        const sale = this.sales.find(s => s.id === saleId);
+        if (sale) this.printReceipt(sale);
+    },
+
+    showTodayReport() {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('report-date').value = today;
+        this.filterDailyReport();
+    },
+
+    showYesterdayReport() {
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        document.getElementById('report-date').value = yesterday.toISOString().split('T')[0];
+        this.filterDailyReport();
+    },
+
+    filterDailyReport() {
+        const selectedDate = document.getElementById('report-date').value;
+        if (!selectedDate) {
+            this.showTodayReport();
+            return;
+        }
+        
+        const daySales = this.sales.filter(s => s.dateOnly === selectedDate && !s.voided);
+        const container = document.getElementById('daily-report-content');
+        
+        if (daySales.length === 0) {
+            container.innerHTML = '<div class="card"><p class="empty-state">No sales for this date</p></div>';
+            return;
+        }
+        
+        let totalRevenue = 0, totalCost = 0, totalProfit = 0, totalItems = 0;
+        daySales.forEach(sale => {
+            totalRevenue += sale.totalRevenue;
+            totalCost += sale.totalCost;
+            totalProfit += sale.profit;
+            totalItems += sale.items.length;
+        });
+        
+        const margin = totalRevenue > 0 ? (totalProfit / totalRevenue * 100) : 0;
+        let html = '<div class="daily-report"><h3>Daily Summary - ' + new Date(selectedDate).toLocaleDateString() + '</h3>';
+        html += '<div class="info-row"><span>Total Transactions:</span><span><b>' + daySales.length + '</b></span></div>';
+        html += '<div class="info-row"><span>Items Sold:</span><span><b>' + totalItems + '</b></span></div>';
+        html += '<div class="info-row"><span>Total Cost:</span><span>GHS ' + totalCost.toFixed(2) + '</span></div>';
+        html += '<div class="info-row"><span>Total Revenue:</span><span><b>GHS ' + totalRevenue.toFixed(2) + '</b></span></div>';
+        html += '<div class="info-row" style="color:#16a34a;font-size:18px"><span><b>Total Profit:</b></span><span><b>GHS ' + totalProfit.toFixed(2) + '</b></span></div>';
+        html += '<div class="info-row"><span>Profit Margin:</span><span>' + margin.toFixed(1) + '%</span></div></div>';
+        
+        html += '<div class="card"><h3>Transactions</h3><table><thead><tr>';
+        html += '<th>Time</th><th>Receipt</th><th>Customer</th><th>Items</th>';
+        html += '<th class="text-right">Cost</th><th class="text-right">Revenue</th>';
+        html += '<th class="text-right">Profit</th><th class="text-right">Actions</th></tr></thead><tbody>';
+        
+        daySales.forEach(sale => {
+            html += '<tr><td>' + sale.time + '</td>';
+            html += '<td>' + this.escapeHtml(sale.receiptNo) + '</td>';
+            html += '<td>' + this.escapeHtml(sale.customer) + '</td>';
+            html += '<td>' + sale.items.length + '</td>';
+            html += '<td class="text-right">GHS ' + sale.totalCost.toFixed(2) + '</td>';
+            html += '<td class="text-right">GHS ' + sale.totalRevenue.toFixed(2) + '</td>';
+            html += '<td class="text-right text-green">GHS ' + sale.profit.toFixed(2) + '</td>';
+            html += '<td class="text-right"><button class="btn btn-info" onclick="app.reprintReceipt(\'' + sale.id + '\')">Reprint</button></td></tr>';
+        });
+        html += '</tbody></table></div>';
+        container.innerHTML = html;
+    },
+
+    printDailyReport() {
+        const selectedDate = document.getElementById('report-date').value;
+        if (!selectedDate) {
+            alert('Please select a date first');
+            return;
+        }
+        
+        const daySales = this.sales.filter(s => s.dateOnly === selectedDate && !s.voided);
+        if (daySales.length === 0) {
+            alert('No sales for this date');
+            return;
+        }
+        
+        let totalRevenue = 0, totalCost = 0, totalProfit = 0;
+        daySales.forEach(sale => {
+            totalRevenue += sale.totalRevenue;
+            totalCost += sale.totalCost;
+            totalProfit += sale.profit;
+        });
+        
+        const margin = totalRevenue > 0 ? (totalProfit / totalRevenue * 100) : 0;
+        let html = '<div class="receipt"><div class="receipt-header">';
+        html += '<h2>Amin Motors & Accessories</h2>';
+        html += '<p style="font-size: 11px;">Your One-Stop Shop for Genuine TVS Pragya</p>';
+        html += '<p style="font-weight: bold; margin-top: 10px;">DAILY SALES REPORT</p>';
+        html += '<p>Date: ' + new Date(selectedDate).toLocaleDateString() + '</p></div>';
+        html += '<div style="margin:15px 0">';
+        html += '<div class="receipt-row"><span>Total Sales:</span><span>' + daySales.length + '</span></div>';
+        html += '<div class="receipt-row"><span>Total Cost:</span><span>GHS ' + totalCost.toFixed(2) + '</span></div>';
+        html += '<div class="receipt-row"><span>Total Revenue:</span><span>GHS ' + totalRevenue.toFixed(2) + '</span></div>';
+        html += '<div class="receipt-row" style="font-weight:bold"><span>Total Profit:</span><span>GHS ' + totalProfit.toFixed(2) + '</span></div>';
+        html += '<div class="receipt-row"><span>Margin:</span><span>' + margin.toFixed(1) + '%</span></div></div>';
+        html += '<div style="border-top:1px solid #000;margin-top:10px;padding-top:10px"><h4>Transactions:</h4>';
+        daySales.forEach(sale => {
+            html += '<div class="receipt-row" style="font-size:12px">';
+            html += '<span>' + this.escapeHtml(sale.receiptNo) + ' (' + sale.time + ')</span>';
+            html += '<span>GHS ' + sale.totalRevenue.toFixed(2) + '</span></div>';
+        });
+        html += '</div></div>';
+        
+        document.getElementById('print-area').innerHTML = html;
+        document.getElementById('print-area').classList.remove('hidden');
+        window.print();
+        document.getElementById('print-area').classList.add('hidden');
+    },
+
+    filterSalesTable() {
+        const searchTerm = document.getElementById('sales-search').value.toLowerCase();
+        const tbody = document.getElementById('sales-tbody');
+        const rows = tbody.getElementsByTagName('tr');
+        for (let row of rows) {
+            if (row.cells.length < 2) continue;
+            const receiptNo = row.cells[1].textContent.toLowerCase();
+            const customer = row.cells[2].textContent.toLowerCase();
+            const showRow = receiptNo.includes(searchTerm) || customer.includes(searchTerm);
+            row.style.display = showRow ? '' : 'none';
+        }
+    },
+
+    exportData() {
+        const data = {
+            products: this.products,
+            sales: this.sales,
+            receiptNumber: this.receiptNumber,
+            exportDate: new Date().toISOString(),
+            version: '2.0'
+        };
+        const dataStr = JSON.stringify(data, null, 2);
+        const blob = new Blob([dataStr], {type: 'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'pragya-backup-' + new Date().toISOString().split('T')[0] + '.json';
+        a.click();
+        URL.revokeObjectURL(url);
+    },
+
+    importData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const data = JSON.parse(e.target.result);
+                if (!data.products || !data.sales) {
+                    alert('Invalid backup file');
+                    return;
+                }
+                if (confirm('Replace all current data?')) {
+                    this.products = data.products;
+                    this.sales = data.sales;
+                    this.receiptNumber = data.receiptNumber || 1;
+                    this.save();
+                    this.updateCategoryLists();
+                    this.render();
+                    alert('Data imported successfully!');
+                }
+            } catch (error) {
+                alert('Error importing: ' + error.message);
+            }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+    },
+
+    exportSales() {
+        if (this.sales.length === 0) {
+            alert('No sales to export');
+            return;
+        }
+        let csv = 'Date,Time,Receipt No,Customer,Items,Cost,Revenue,Profit,Margin %,Status\n';
+        this.sales.forEach(sale => {
+            const status = sale.voided ? 'VOIDED' : 'Active';
+            csv += sale.displayDate + ',' + sale.time + ',"' + sale.receiptNo + '","' + sale.customer + '",' +
+                   sale.items.length + ',' + sale.totalCost.toFixed(2) + ',' + sale.totalRevenue.toFixed(2) + ',' +
+                   sale.profit.toFixed(2) + ',' + sale.margin.toFixed(1) + ',' + status + '\n';
+        });
+        const blob = new Blob([csv], {type: 'text/csv'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'pragya-sales-' + new Date().toISOString().split('T')[0] + '.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+    },
+
+    render() {
+        if (this.currentTab === 'dashboard') {
+            this.renderDashboard();
+        } else if (this.currentTab === 'daily-sales') {
+            this.renderDailySales();
+        } else if (this.currentTab === 'daily-report') {
+            if (!document.getElementById('report-date').value) {
+                this.showTodayReport();
+            } else {
+                this.filterDailyReport();
+            }
+        } else if (this.currentTab === 'products') {
+            this.renderProducts();
+        } else if (this.currentTab === 'sales') {
+            this.renderSales();
+        }
+    },
+
+    renderDashboard() {
+        const totalProducts = this.products.length;
+        let totalStock = 0, lowStock = 0, totalRevenue = 0, totalCost = 0, totalProfit = 0;
+        
+        this.products.forEach(p => {
+            totalStock += p.quantity;
+            if (p.quantity <= p.minStockLevel) lowStock++;
+        });
+        
+        this.sales.filter(s => !s.voided).forEach(s => {
+            totalRevenue += s.totalRevenue;
+            totalCost += s.totalCost;
+            totalProfit += s.profit;
+        });
+        
+        const profitMargin = totalRevenue > 0 ? (totalProfit / totalRevenue * 100).toFixed(1) : 0;
+        const today = new Date().toISOString().split('T')[0];
+        const todaySales = this.sales.filter(s => s.dateOnly === today && !s.voided);
+        let todayRevenue = 0, todayProfit = 0;
+        todaySales.forEach(s => {
+            todayRevenue += s.totalRevenue;
+            todayProfit += s.profit;
+        });
+        
+        let html = '<div class="stats-grid">';
+        html += '<div class="stat-card blue"><div><div class="stat-label">Total Products</div><div class="stat-value">' + totalProducts + '</div></div></div>';
+        html += '<div class="stat-card green"><div><div class="stat-label">Total Revenue</div><div class="stat-value">GHS ' + totalRevenue.toFixed(2) + '</div></div></div>';
+        html += '<div class="stat-card purple"><div><div class="stat-label">Total Profit</div><div class="stat-value">GHS ' + totalProfit.toFixed(2) + '</div></div></div>';
+        html += '<div class="stat-card orange"><div><div class="stat-label">Total Sales</div><div class="stat-value">' + this.sales.filter(s => !s.voided).length + '</div></div></div>';
+        html += '</div>';
+        
+        html += '<div class="daily-report"><h3>Today\'s Performance - ' + new Date().toLocaleDateString() + '</h3>';
+        html += '<div class="info-row"><span>Sales Today:</span><span><b>' + todaySales.length + '</b></span></div>';
+        html += '<div class="info-row"><span>Revenue Today:</span><span><b>GHS ' + todayRevenue.toFixed(2) + '</b></span></div>';
+        html += '<div class="info-row" style="color:#16a34a;font-size:18px"><span><b>Profit Today:</b></span><span><b>GHS ' + todayProfit.toFixed(2) + '</b></span></div>';
+        html += '</div>';
+        
+        html += '<div class="info-grid">';
+        html += '<div class="info-card"><h3>Financial Summary</h3>';
+        html += '<div class="info-row"><span>Total Cost:</span><span>GHS ' + totalCost.toFixed(2) + '</span></div>';
+        html += '<div class="info-row"><span>Total Revenue:</span><span>GHS ' + totalRevenue.toFixed(2) + '</span></div>';
+        html += '<div class="info-row" style="color:#16a34a"><span><b>Total Profit:</b></span><span><b>GHS ' + totalProfit.toFixed(2) + '</b></span></div>';
+        html += '<div class="info-row"><span>Profit Margin:</span><span>' + profitMargin + '%</span></div></div>';
+        
+        html += '<div class="info-card"><h3>Inventory Overview</h3>';
+        html += '<div class="info-row"><span>Total Products:</span><span>' + totalProducts + '</span></div>';
+        html += '<div class="info-row"><span>Total Stock Units:</span><span>' + totalStock + '</span></div>';
+        html += '<div class="info-row"><span>Total Sales:</span><span>' + this.sales.filter(s => !s.voided).length + '</span></div>';
+        html += '<div class="info-row"><span>Low Stock Alerts:</span><span class="text-orange">' + lowStock + '</span></div></div></div>';
+        
+        if (lowStock > 0) {
+            html += '<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:16px;margin-top:20px">';
+            html += '<strong style="color:#ea580c">⚠️ Low Stock Alert:</strong> ' + lowStock + ' product(s) running low. Check Products tab to restock.</div>';
+        }
+        
+        document.getElementById('dashboard-view').innerHTML = html;
+    },
+
+    renderDailySales() {
+        const select = document.getElementById('cart-product');
+        select.innerHTML = '<option value="">Select Product</option>';
+        
+        this.products.forEach(product => {
+            if (product.quantity > 0) {
+                const option = document.createElement('option');
+                option.value = product.id;
+                const profitPerUnit = (product.sellingPrice - product.costPrice).toFixed(2);
+                option.textContent = product.name + ' - Stock: ' + product.quantity + ' (Profit: GHS ' + profitPerUnit + ')';
+                select.appendChild(option);
+            }
+        });
+        this.renderCart();
+    },
+
+    renderProducts() {
+        this.updateCategoryLists();
+        const tbody = document.getElementById('products-tbody');
+        
+        if (this.products.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No products yet. Click "+ Add Product" to get started.</td></tr>';
+        } else {
+            let html = '';
+            this.products.forEach(product => {
+                const profitPerUnit = product.sellingPrice - product.costPrice;
+                const margin = product.sellingPrice > 0 ? (profitPerUnit / product.sellingPrice * 100) : 0;
+                const isLowStock = product.quantity <= product.minStockLevel;
+                
+                html += '<tr class="' + (isLowStock ? 'low-stock' : '') + '">';
+                html += '<td><div>' + this.escapeHtml(product.name) + '</div>';
+                if (isLowStock) {
+                    html += '<div style="font-size:12px;color:#ea580c">⚠️ Low Stock!</div>';
+                }
+                html += '</td>';
+                html += '<td>' + this.escapeHtml(product.category) + '</td>';
+                html += '<td class="text-right">GHS ' + product.costPrice.toFixed(2) + '</td>';
+                html += '<td class="text-right">GHS ' + product.sellingPrice.toFixed(2) + '</td>';
+                html += '<td class="text-right text-green">GHS ' + profitPerUnit.toFixed(2) + '</td>';
+                html += '<td class="text-right ' + (isLowStock ? 'text-orange' : '') + '">' + product.quantity + '</td>';
+                html += '<td class="text-right">' + margin.toFixed(1) + '%</td>';
+                html += '<td class="text-right">';
+                html += '<button class="btn btn-info" onclick="app.editProduct(\'' + product.id + '\')">Edit</button>';
+                html += '<button class="btn btn-warning" onclick="app.restockProduct(\'' + product.id + '\')">Restock</button>';
+                html += '<button class="btn btn-danger" onclick="app.deleteProduct(\'' + product.id + '\')">Delete</button>';
+                html += '</td></tr>';
+            });
+            tbody.innerHTML = html;
+        }
+    },
+
+    renderSales() {
+        const tbody = document.getElementById('sales-tbody');
+        
+        if (this.sales.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9" class="empty-state">No sales recorded yet. Start selling from Daily Sales tab.</td></tr>';
+        } else {
+            let html = '';
+            for (let i = this.sales.length - 1; i >= 0; i--) {
+                const sale = this.sales[i];
+                html += '<tr class="' + (sale.voided ? 'voided' : '') + '">';
+                html += '<td>' + sale.displayDate + (sale.voided ? '<br><small style="color:#dc2626">VOIDED</small>' : '') + '</td>';
+                html += '<td>' + this.escapeHtml(sale.receiptNo) + '</td>';
+                html += '<td>' + this.escapeHtml(sale.customer) + '</td>';
+                html += '<td>' + sale.items.length + '</td>';
+                html += '<td class="text-right">GHS ' + sale.totalCost.toFixed(2) + '</td>';
+                html += '<td class="text-right">GHS ' + sale.totalRevenue.toFixed(2) + '</td>';
+                html += '<td class="text-right text-green">GHS ' + sale.profit.toFixed(2) + '</td>';
+                html += '<td class="text-right">' + sale.margin.toFixed(1) + '%</td>';
+                html += '<td class="text-right">';
+                html += '<button class="btn btn-info" onclick="app.reprintReceipt(\'' + sale.id + '\')">Reprint</button>';
+                if (!sale.voided) {
+                    html += '<button class="btn btn-danger" onclick="app.voidSale(\'' + sale.id + '\')">Void</button>';
+                }
+                html += '</td></tr>';
+            }
+            tbody.innerHTML = html;
+        }
+    }
+};
+
+window.addEventListener('DOMContentLoaded', function() {
+    app.init();
+});
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        app.closeEditModal();
+        app.closeRestockModal();
+    }
+    if (e.key === 'Enter' && e.target.id === 'cart-qty') {
+        app.addToCart();
+    }
+});
+</script>
+</body>
+</html>
